@@ -5,9 +5,29 @@ Responsive Vue 3, Vite, and Tailwind CSS website for Lukenya Springs Schools.
 ## Run locally
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
+
+Use Node.js 22 (see `.nvmrc`); the build requires Node.js 22.12 or newer.
+
+## Deploy on Netlify
+
+The root `netlify.toml` sets the build command to `npm run build` and the publish directory to `dist`. Leave Netlify's base directory empty for this repository. Netlify reads `.nvmrc` to select Node.js 22 and installs the dependencies from `package.json` and `package-lock.json` before building.
+
+Commit and push the deployment fixes, including the removal of `node_modules/` and `dist/` from Git tracking. These folders remain available locally and are now ignored. Netlify must install its own Linux dependencies instead of using files installed on Windows; the committed Windows Vite launcher caused `sh: 1: vite: Permission denied`.
+
+For the first deployment after this fix, retry the deploy with Netlify's build cache cleared so the old dependencies are not reused. Check that the deploy log loads `netlify.toml`, installs dependencies, and builds both `dist/index.html` and `dist/gallery.html`.
+
+To verify the production build locally:
+
+```sh
+npm ci
+npm run build
+npm run preview
+```
+
+Open the preview URL and `/gallery.html`. This is a two-page static website with section anchors, so it does not need a catch-all SPA rewrite. No environment variables or backend are required for the current site.
 
 ## Admissions enquiry
 
@@ -37,4 +57,3 @@ The shared footer includes **lukenyaspringsschool@gmail.com**, telephone **+254 
 Contact details, map URLs, and future official Facebook/TikTok URLs are configured in `src/siteConfig.js`. Social platform names display without links or status labels until account URLs are supplied. The footer credit reads “Developed by Quantum Ripple”.
 
 The gallery currently displays “No current photos yet” and “No current videos yet”. Photos and videos can be added when supplied by the school.
-"# lss" 
